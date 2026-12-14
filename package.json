@@ -10,6 +10,9 @@
     "preview": "vite preview --port 4173"
   },
   "dependencies": {
+    "@fontsource/exo-2": "^5.3.1",
+    "@fontsource/orbitron": "^5.3.1",
+    "@fontsource/roboto-mono": "^5.3.1",
     "three": "^0.186.0"
   },
   "devDependencies": {

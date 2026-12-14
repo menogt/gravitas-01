@@ -1,20 +1,20 @@
-# GRAVITAS-01 Design Direction
+# Gravitas-01 Design Direction
 
 ## Design Read
-Reading this as: real-time 3D gravimetric physics instrument for technical explorers, in a warm-tungsten and deep-obsidian aerospace laboratory style, dial `ENERGY 2 / RHYTHM 2 / MOTION 3`.
+Reading this as: real-time 3D gravimetric physics instrument for technical explorers, in an aerospace HUD / laboratory optics style (`ui-ux-pro-max` HUD / Sci-Fi FUI), dial `ENERGY 2 / RHYTHM 2 / MOTION 3`.
 
-## Dial Commitments
-- **ENERGY 2**: Restraint in the UI chrome paired with a high-contrast, physically lit 3D gravimetric core as the unmistakable focal point.
-- **RHYTHM 2**: Full-bleed 3D chamber canvas paired asymmetrically with a compact, collapsible single-column control drawer and a minimal simulated-output strip.
-- **MOTION 3**: Purpose-driven 3D physical choreography (3,200 GPU accretion/repulsion particles, rotating gimbal rings, warped geodesic spacetime membrane, expanding Fresnel shockwaves, and smooth camera damping), paused immediately when `prefers-reduced-motion: reduce` is active or toggled via Pause.
+## Typography (R-06, Fontsource Local WOFF2)
+- **Display & Primary Readout**: `Orbitron` (600, 700) for the `Gravitas-01` instrument wordmark and primary `G` acceleration figure, giving crisp aerospace hardware geometry.
+- **Interface & Controls**: `Exo 2` (400, 500, 600, 700) for all buttons, tabs, presets, slider labels, and documentation copy.
+- **Telemetry & Calibration**: `Roboto Mono` (400, 500, 600) with `tabular-nums` for live numerical readouts and fader values so digits never jitter horizontally.
 
-## Visual Decisions & Rationale (R-31)
-- **Palette (R-29)**:
-  - Core base 1: Deep obsidian chamber void `#05070a` and solid control surface `#0d1117` (eliminates harsh specular competition against the glowing 3D core).
-  - Core base 2: Brushed slate surface `#18202c` with `#5b677a` resting borders (`3.30:1` vs `#0d1117`) and `#75849a` hover borders (`4.98:1`), ensuring WCAG 1.4.11 non-text contrast.
-  - Neutral inks: `#f1f5f9` (`17.27:1`) and `#b8c4d4` (`10.71:1`) for unmistakable legibility.
-  - Deliberate UI accent: Warm tungsten amber `#f59e0b` (hover `#fbbf24`, dark ink `#0b0e14` at `8.99:1`) reserved strictly for primary actions, slider thumbs, active mode marker, and keyboard `:focus-visible` outlines.
-  - 3D Physical Polarity Cue: Positive attractive fields heat the core and plasma streams along a blackbody ember-gold-white ramp; negative anti-gravity fields shift only the physical 3D shaders and particle emission toward cryogenic ice `#38bdf8` so polarity is readable directly in the simulation.
-- **Typography (R-06)**: Clean geometric system sans (`"Segoe UI", system-ui, sans-serif`) in sentence case for readable controls without sci-fi uppercase screaming; tabular monospace (`"Cascadia Mono", Consolas, monospace`) used solely for live changing numerical readouts so digits never jitter horizontally.
-- **Glassmorphism Dose Cap (R-10)**: `backdrop-filter: blur(12px)` is applied exclusively to the floating instrument drawer (1 element) while modal overlays and chips remain solid.
-- **Honest Simulated Telemetry (R-17 / R-38)**: Readouts are explicitly labeled `Simulated Model Readouts` and report real simulation quantities (field acceleration in `G`, active particle/probe buffer counts, dimensionless orbital speed `u/s`, and coupling percentage derived directly from active control parameters).
+## Palette & Contrast (R-25, R-29)
+- **Chamber Void & Surfaces**: `#05070a` (3D background), `#0d1117` (instrument console), `#171f2b` (interactive control fill), `#212c3d` (hover).
+- **Accessible Borders (WCAG 1.4.11 >= 3:1)**: `#5b677a` resting border (`3.30:1` vs `#0d1117`), `#75849a` hover border (`4.98:1`), `#fbbf24` focus ring (`9.81:1`).
+- **Inks**: `#f1f5f9` primary (`17.27:1`), `#b8c4d4` secondary (`10.71:1`).
+- **Deliberate Accent**: Warm tungsten amber `#f59e0b` (bright `#fbbf24`, dark CTA ink `#0b0e14` at `8.99:1`) reserved for primary CTAs, active fader fill, active mode markers, and keyboard focus outlines. Negative anti-gravity polarity shifts only within the 3D WebGL field shaders (`#38bdf8`).
+
+## Layout & Craft (R-05, R-10, R-17)
+- Full-bleed `100dvh` 3D viewport on desktop with floating top-left reticle lockup, floating top-right viewport toolbar, bottom-left asymmetric telemetry strip, and one frosted right-side tabbed console (`backdrop-filter: blur(14px)` on 1 element only).
+- Clean two-breakpoint responsive reflow at `<=1080px` (tablet) and `<=680px` (mobile) with `>=44px` touch targets and zero horizontal overflow.
+- All numeric telemetry is explicitly labeled `Simulated model readouts`.

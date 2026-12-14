@@ -9,21 +9,44 @@
 <body>
   <div class="app-root" data-drawer-open="true">
     <header class="sim-header">
-      <div class="brand-block">
-        <h1>Gravitas-01</h1>
-        <p class="brand-sub">3D localized gravimetric field simulator</p>
+      <div class="brand-lockup">
+        <svg class="brand-mark" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <circle cx="14" cy="14" r="11" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.55" />
+          <circle cx="14" cy="14" r="5" stroke="#fbbf24" stroke-width="1.75" />
+          <path d="M14 1V5M14 23V27M1 14H5M23 14H27" stroke="#fbbf24" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+        <div class="brand-text">
+          <h1>Gravitas-01</h1>
+          <p class="brand-sub">3D localized gravimetric field simulator</p>
+        </div>
       </div>
 
       <div class="header-actions" role="toolbar" aria-label="Simulation viewport actions">
         <button type="button" class="btn btn-secondary" id="autoOrbitBtn" aria-pressed="true">
-          Orbit Cam: On
+          <svg class="btn-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <ellipse cx="8" cy="8" rx="6.5" ry="3" transform="rotate(-22 8 8)" stroke="currentColor" stroke-width="1.4" />
+            <circle cx="8" cy="8" r="1.8" fill="currentColor" />
+          </svg>
+          <span class="btn-label" id="autoOrbitLabel">Orbit Cam: On</span>
         </button>
+
         <button type="button" class="btn btn-secondary" id="pauseBtn" aria-pressed="false">
-          Pause
+          <svg class="btn-icon" id="pauseIcon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <rect x="3.5" y="3" width="3" height="10" rx="0.8" fill="currentColor" />
+            <rect x="9.5" y="3" width="3" height="10" rx="0.8" fill="currentColor" />
+          </svg>
+          <span class="btn-label" id="pauseLabel">Pause</span>
         </button>
+
         <button type="button" class="btn btn-primary" id="pulseTriggerBtn">
-          Trigger Pulse
+          <svg class="btn-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="2.2" fill="currentColor" />
+            <circle cx="8" cy="8" r="4.8" stroke="currentColor" stroke-width="1.4" />
+            <circle cx="8" cy="8" r="6.8" stroke="currentColor" stroke-width="1.1" stroke-dasharray="2 2" />
+          </svg>
+          <span class="btn-label">Trigger Pulse</span>
         </button>
+
         <button
           type="button"
           class="btn btn-secondary"
@@ -31,7 +54,13 @@
           aria-expanded="true"
           aria-controls="instrumentDrawer"
         >
-          Hide Controls
+          <svg class="btn-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M2.5 4.5H13.5M2.5 8H13.5M2.5 11.5H13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            <circle cx="5.5" cy="4.5" r="1.4" fill="currentColor" />
+            <circle cx="10.5" cy="8" r="1.4" fill="currentColor" />
+            <circle cx="6.5" cy="11.5" r="1.4" fill="currentColor" />
+          </svg>
+          <span class="btn-label" id="toggleDrawerLabel">Hide Controls</span>
         </button>
       </div>
     </header>
@@ -68,7 +97,7 @@
           <button type="button" class="btn btn-primary" id="emptyInjectBtn">Inject 12 Probes</button>
         </div>
 
-        <div class="readout-strip" aria-label="Simulated model readouts">
+        <div class="readout-strip hud-frame" aria-label="Simulated model readouts">
           <div class="readout-primary">
             <span class="readout-caption">Simulated model readouts: Field acceleration</span>
             <div class="readout-hero-row">
@@ -98,7 +127,7 @@
         </div>
       </section>
 
-      <aside class="instrument-drawer" id="instrumentDrawer" aria-label="Gravimetric field controls">
+      <aside class="instrument-drawer hud-frame" id="instrumentDrawer" aria-label="Gravimetric field controls">
         <div class="drawer-tabs" role="tablist" aria-label="Control sections">
           <button
             type="button"
@@ -187,8 +216,18 @@
             </section>
 
             <div class="quick-actions">
-              <button type="button" class="btn btn-primary" id="spawnBtn">Inject Probe</button>
-              <button type="button" class="btn btn-secondary" id="resetBtn">Reset Chamber</button>
+              <button type="button" class="btn btn-primary" id="spawnBtn">
+                <svg class="btn-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+                </svg>
+                <span>Inject Probe</span>
+              </button>
+              <button type="button" class="btn btn-secondary" id="resetBtn">
+                <svg class="btn-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M13 8A5 5 0 1 1 11.4 4.3M13 2.8V5.5H10.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>Reset Chamber</span>
+              </button>
             </div>
           </div>
 

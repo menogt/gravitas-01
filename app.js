@@ -1,3 +1,13 @@
+import "@fontsource/orbitron/latin-600.css";
+import "@fontsource/orbitron/latin-700.css";
+import "@fontsource/exo-2/latin-400.css";
+import "@fontsource/exo-2/latin-500.css";
+import "@fontsource/exo-2/latin-600.css";
+import "@fontsource/exo-2/latin-700.css";
+import "@fontsource/roboto-mono/latin-400.css";
+import "@fontsource/roboto-mono/latin-500.css";
+import "@fontsource/roboto-mono/latin-600.css";
+
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
@@ -17,9 +27,13 @@ const emptyState = document.getElementById("emptyState");
 const instrumentDrawer = document.getElementById("instrumentDrawer");
 
 const autoOrbitBtn = document.getElementById("autoOrbitBtn");
+const autoOrbitLabel = document.getElementById("autoOrbitLabel");
 const pauseBtn = document.getElementById("pauseBtn");
+const pauseLabel = document.getElementById("pauseLabel");
+const pauseIcon = document.getElementById("pauseIcon");
 const pulseTriggerBtn = document.getElementById("pulseTriggerBtn");
 const toggleDrawerBtn = document.getElementById("toggleDrawerBtn");
+const toggleDrawerLabel = document.getElementById("toggleDrawerLabel");
 const retryInitBtn = document.getElementById("retryInitBtn");
 const emptyInjectBtn = document.getElementById("emptyInjectBtn");
 const tabFieldBtn = document.getElementById("tabFieldBtn");
@@ -119,6 +133,14 @@ const tmpTangent = new THREE.Vector3();
 const tmpDiff = new THREE.Vector3();
 const upVec = new THREE.Vector3(0, 1, 0);
 
+function setRangeFill(input) {
+  const min = parseFloat(input.min);
+  const max = parseFloat(input.max);
+  const val = parseFloat(input.value);
+  const pct = max > min ? ((val - min) / (max - min)) * 100 : 0;
+  input.style.setProperty("--pct", `${pct.toFixed(1)}%`);
+}
+
 function syncControlUI() {
   const p = simState.params;
   gravitySlider.value = p.gravity;
@@ -127,6 +149,8 @@ function syncControlUI() {
   pulseSlider.value = p.pulse;
   dampingSlider.value = p.damping;
   floorSlider.value = p.floor;
+
+  [gravitySlider, radiusSlider, swirlSlider, pulseSlider, dampingSlider, floorSlider].forEach(setRangeFill);
 
   gravityVal.textContent = `${p.gravity >= 0 ? "+" : ""}${p.gravity.toFixed(2)} G`;
   radiusVal.textContent = `${p.radius.toFixed(1)} u`;
@@ -140,10 +164,13 @@ function syncControlUI() {
   });
 
   pauseBtn.setAttribute("aria-pressed", String(simState.paused));
-  pauseBtn.textContent = simState.paused ? "Resume" : "Pause";
+  pauseLabel.textContent = simState.paused ? "Resume" : "Pause";
+  pauseIcon.innerHTML = simState.paused
+    ? '<path d="M5 3.2L12.8 8L5 12.8V3.2Z" fill="currentColor" />'
+    : '<rect x="3.5" y="3" width="3" height="10" rx="0.8" fill="currentColor" /><rect x="9.5" y="3" width="3" height="10" rx="0.8" fill="currentColor" />';
 
   autoOrbitBtn.setAttribute("aria-pressed", String(simState.autoOrbit));
-  autoOrbitBtn.textContent = simState.autoOrbit ? "Orbit Cam: On" : "Orbit Cam: Off";
+  autoOrbitLabel.textContent = simState.autoOrbit ? "Orbit Cam: On" : "Orbit Cam: Off";
 
   toggleMembraneBtn.setAttribute("aria-pressed", String(simState.showMembrane));
   toggleMembraneBtn.textContent = simState.showMembrane ? "Membrane: On" : "Membrane: Off";
@@ -157,7 +184,7 @@ function setDrawerOpen(open) {
   appRoot.setAttribute("data-drawer-open", String(open));
   instrumentDrawer.hidden = !open;
   toggleDrawerBtn.setAttribute("aria-expanded", String(open));
-  toggleDrawerBtn.textContent = open ? "Hide Controls" : "Show Controls";
+  toggleDrawerLabel.textContent = open ? "Hide Controls" : "Show Controls";
 }
 
 function effectiveGravity(elapsed) {
