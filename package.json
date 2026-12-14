@@ -1,0 +1,18 @@
+{
+  "name": "gravitas-01",
+  "version": "1.0.0",
+  "description": "Gravitas-01: 3D localized gravimetric field simulator built with Three.js and custom GLSL shaders.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173"
+  },
+  "dependencies": {
+    "three": "^0.186.0"
+  },
+  "devDependencies": {
+    "vite": "^6.3.5"
+  }
+}

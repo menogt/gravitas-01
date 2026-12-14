@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gravitas-01: 3D Gravimetric Field Simulator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-root" data-drawer-open="true">
+    <header class="sim-header">
+      <div class="brand-block">
+        <h1>Gravitas-01</h1>
+        <p class="brand-sub">3D localized gravimetric field simulator</p>
+      </div>
+
+      <div class="header-actions" role="toolbar" aria-label="Simulation viewport actions">
+        <button type="button" class="btn btn-secondary" id="autoOrbitBtn" aria-pressed="true">
+          Orbit Cam: On
+        </button>
+        <button type="button" class="btn btn-secondary" id="pauseBtn" aria-pressed="false">
+          Pause
+        </button>
+        <button type="button" class="btn btn-primary" id="pulseTriggerBtn">
+          Trigger Pulse
+        </button>
+        <button
+          type="button"
+          class="btn btn-secondary"
+          id="toggleDrawerBtn"
+          aria-expanded="true"
+          aria-controls="instrumentDrawer"
+        >
+          Hide Controls
+        </button>
+      </div>
+    </header>
+
+    <main class="sim-stage">
+      <section class="viewport-wrap" aria-label="3D gravimetric simulation viewport">
+        <canvas
+          id="simCanvas"
+          tabindex="0"
+          role="img"
+          aria-label="Interactive 3D gravimetric chamber with suspended core, curved spacetime membrane, orbiting metallic probes, and 4,500 dynamic plasma particles."
+        ></canvas>
+
+        <div class="state-overlay" id="loadingState" role="status" aria-live="polite">
+          <div class="state-card">
+            <h2 class="state-title">Initializing 3D Chamber</h2>
+            <p class="state-body">Compiling WebGL2 shaders, HDR bloom pipeline, and particle buffers.</p>
+          </div>
+        </div>
+
+        <div class="state-overlay" id="errorState" role="alert" hidden>
+          <div class="state-card state-card-error">
+            <h2 class="state-title">3D Renderer Unavailable</h2>
+            <p class="state-body" id="errorMessage">WebGL2 context could not start in this browser.</p>
+            <button type="button" class="btn btn-primary" id="retryInitBtn">Retry Renderer</button>
+          </div>
+        </div>
+
+        <div class="empty-banner" id="emptyState" role="status" aria-live="polite" hidden>
+          <div class="empty-copy">
+            <strong>0 macro-probes in chamber.</strong>
+            <span>Click in the 3D field plane or inject a probe burst to observe solid-body orbits.</span>
+          </div>
+          <button type="button" class="btn btn-primary" id="emptyInjectBtn">Inject 12 Probes</button>
+        </div>
+
+        <div class="readout-strip" aria-label="Simulated model readouts">
+          <div class="readout-primary">
+            <span class="readout-caption">Simulated model readouts: Field acceleration</span>
+            <div class="readout-hero-row">
+              <strong class="readout-hero" id="fluxHeroVal">+1.20 G</strong>
+              <span class="readout-polarity" id="polarityText">Attractive well</span>
+            </div>
+          </div>
+
+          <dl class="readout-metrics">
+            <div class="metric-item">
+              <dt>Macro-probes</dt>
+              <dd id="probeCountVal">18</dd>
+            </div>
+            <div class="metric-item">
+              <dt>GPU particles</dt>
+              <dd id="particleCountVal">4,500</dd>
+            </div>
+            <div class="metric-item">
+              <dt>Mean speed</dt>
+              <dd id="meanSpeedVal">0.00 u/s</dd>
+            </div>
+            <div class="metric-item">
+              <dt>Core coupling</dt>
+              <dd id="couplingVal">42%</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <aside class="instrument-drawer" id="instrumentDrawer" aria-label="Gravimetric field controls">
+        <div class="drawer-tabs" role="tablist" aria-label="Control sections">
+          <button
+            type="button"
+            class="tab-btn"
+            id="tabFieldBtn"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panelField"
+          >
+            Field Controls
+          </button>
+          <button
+            type="button"
+            class="tab-btn"
+            id="tabChamberBtn"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panelChamber"
+          >
+            Chamber &amp; Keys
+          </button>
+        </div>
+
+        <div class="drawer-scroll">
+          <div id="panelField" class="tab-panel" role="tabpanel" aria-labelledby="tabFieldBtn">
+            <section class="control-block">
+              <h2 class="block-heading">Field Presets</h2>
+              <div class="preset-grid" role="group" aria-label="Field presets">
+                <button type="button" class="preset-btn" data-preset="orbit" aria-pressed="true">
+                  Stable Orbit
+                </button>
+                <button type="button" class="preset-btn" data-preset="zerog" aria-pressed="false">
+                  Zero-G Float
+                </button>
+                <button type="button" class="preset-btn" data-preset="antigrav" aria-pressed="false">
+                  Anti-Gravity
+                </button>
+                <button type="button" class="preset-btn" data-preset="pinch" aria-pressed="false">
+                  Accretion
+                </button>
+                <button type="button" class="preset-btn preset-wide" data-preset="pulse" aria-pressed="false">
+                  Harmonic Wave Ripple
+                </button>
+              </div>
+            </section>
+
+            <section class="control-block">
+              <h2 class="block-heading">Emitter Tuning</h2>
+
+              <div class="slider-row">
+                <div class="slider-label-row">
+                  <label for="gravitySlider">Gravity Strength</label>
+                  <output class="slider-value" id="gravityVal" for="gravitySlider">+1.20 G</output>
+                </div>
+                <input type="range" id="gravitySlider" min="-2.5" max="3.5" step="0.05" value="1.2" />
+                <div class="slider-scale" aria-hidden="true">
+                  <span>-2.5 G repel</span>
+                  <span>0 G</span>
+                  <span>+3.5 G pull</span>
+                </div>
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-label-row">
+                  <label for="radiusSlider">Field Radius</label>
+                  <output class="slider-value" id="radiusVal" for="radiusSlider">7.5 u</output>
+                </div>
+                <input type="range" id="radiusSlider" min="3.0" max="11.5" step="0.1" value="7.5" />
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-label-row">
+                  <label for="swirlSlider">Swirl Vorticity</label>
+                  <output class="slider-value" id="swirlVal" for="swirlSlider">1.15</output>
+                </div>
+                <input type="range" id="swirlSlider" min="0" max="2.5" step="0.05" value="1.15" />
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-label-row">
+                  <label for="pulseSlider">Wave Oscillation</label>
+                  <output class="slider-value" id="pulseVal" for="pulseSlider">0.0 Hz</output>
+                </div>
+                <input type="range" id="pulseSlider" min="0" max="3.5" step="0.1" value="0" />
+              </div>
+            </section>
+
+            <div class="quick-actions">
+              <button type="button" class="btn btn-primary" id="spawnBtn">Inject Probe</button>
+              <button type="button" class="btn btn-secondary" id="resetBtn">Reset Chamber</button>
+            </div>
+          </div>
+
+          <div id="panelChamber" class="tab-panel" role="tabpanel" aria-labelledby="tabChamberBtn" hidden>
+            <section class="control-block">
+              <h2 class="block-heading">Environment Physics</h2>
+
+              <div class="slider-row">
+                <div class="slider-label-row">
+                  <label for="dampingSlider">Inertial Damping</label>
+                  <output class="slider-value" id="dampingVal" for="dampingSlider">0.4%</output>
+                </div>
+                <input type="range" id="dampingSlider" min="0" max="4.0" step="0.1" value="0.4" />
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-label-row">
+                  <label for="floorSlider">Chamber Floor Gravity</label>
+                  <output class="slider-value" id="floorVal" for="floorSlider">0.00 G</output>
+                </div>
+                <input type="range" id="floorSlider" min="0" max="1.5" step="0.05" value="0" />
+              </div>
+            </section>
+
+            <section class="control-block">
+              <h2 class="block-heading">Chamber Actions</h2>
+              <div class="action-grid">
+                <button type="button" class="btn btn-secondary" id="clearProbesBtn">Clear Probes</button>
+                <button type="button" class="btn btn-secondary" id="toggleMembraneBtn" aria-pressed="true">
+                  Membrane: On
+                </button>
+              </div>
+            </section>
+
+            <section class="control-block control-block-last">
+              <h2 class="block-heading">Camera &amp; Keyboard Controls</h2>
+              <ul class="guide-list">
+                <li><strong>Drag</strong> to orbit camera, <strong>right-drag</strong> to pan, <strong>scroll</strong> to zoom.</li>
+                <li><strong>Click</strong> in the 3D field plane to inject a probe at that point.</li>
+                <li><strong>Arrow keys / WASD</strong> (viewport focused) move emitter; <strong>Shift + Up/Down</strong> adjusts height.</li>
+                <li><strong>Space</strong> fires shockwave, <strong>I</strong> injects probe, <strong>P</strong> pauses, <strong>R</strong> resets.</li>
+              </ul>
+            </section>
+          </div>
+        </div>
+
+        <footer class="sim-footer">
+          <span>Model output values are dimensionless simulation metrics, not physical telemetry.</span>
+        </footer>
+      </aside>
+    </main>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
